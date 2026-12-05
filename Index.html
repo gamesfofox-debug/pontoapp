@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PontoApp — Aplicativos Práticos para Android e Web</title>
+  <meta name="description" content="Baixe o CalcFácil e conheça os aplicativos leves e gratuitos desenvolvidos pelo PontoApp. Ferramentas práticas para o seu dia a dia." />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --bg-card: #131a2a;
+      --bg-card-hover: #182136;
+      --border: #232e47;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #10b981;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 15, 25, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #6366f1);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #fff;
+      font-size: 1.1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover,
+    .nav-links button:hover {
+      color: var(--text);
+    }
+
+    .nav-links button {
+      background: none;
+      border: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 40px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #93c5fd;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      max-width: 720px;
+      margin: 0 auto 16px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.08rem;
+      max-width: 620px;
+      margin: 0 auto 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+    }
+
+    /* Ad Slot Placeholder (Seguro e fora de cliques acidentais) */
+    .ad-container {
+      margin: 28px auto;
+      padding: 16px;
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+      background: rgba(19, 26, 42, 0.5);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .ad-label {
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.7rem;
+      margin-bottom: 6px;
+      opacity: 0.7;
+    }
+
+    /* Sections */
+    section {
+      padding: 40px 0;
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    /* App Showcase Card */
+    .featured-app {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .app-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .app-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 20px;
+    }
+
+    .tag {
+      background: #1e293b;
+      color: #cbd5e1;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      font-size: 0.95rem;
+    }
+
+    .feature-list li::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .download-box {
+      background: #0f1624;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .download-box .btn {
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    .download-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Interactive Web Calculator */
+    .calc-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .calc-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .calc-display {
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      text-align: right;
+      margin-bottom: 14px;
+    }
+
+    .calc-expr {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      min-height: 20px;
+      word-break: break-all;
+    }
+
+    .calc-val {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #fff;
+      word-break: break-all;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .calc-btn {
+      padding: 14px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #1a2336;
+      color: var(--text);
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .calc-btn:hover {
+      background: #243049;
+    }
+
+    .calc-btn.op {
+      background: rgba(59, 130, 246, 0.18);
+      color: #93c5fd;
+    }
+
+    .calc-btn.eq {
+      background: var(--accent);
+      color: #052e16;
+      font-weight: 800;
+    }
+
+    .calc-btn.clear {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+    }
+
+    .quick-tools {
+      display: grid;
+      gap: 16px;
+    }
+
+    .tool-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .tool-box h3 {
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .input-row input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #090d16;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .tool-result {
+      font-size: 0.95rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Steps & Future Apps Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+
+    .info-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .info-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 48px;
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links button {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .footer-links button:hover {
+      color: var(--text);
+      text-decoration: underline;
+    }
+
+    /* Modal for Legal / About / Contact */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      place-items: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 640px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-close {
+      background: #1e293b;
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .modal-body h4 {
+      margin: 14px 0 6px;
+      color: var(--text);
+    }
+
+    .modal-body p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 820px) {
+      .featured-app,
+      .calc-wrapper,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        gap: 12px;
+        font-size: 0.88rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-icon">P</span>
+        <span>PontoApp</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#aplicativos">Aplicativos</a>
+        <a href="#testar-web">Calculadora Web</a>
+        <a href="#como-instalar">Como Instalar</a>
+        <button type="button" onclick="openModal('sobre')">Sobre</button>
+        <button type="button" onclick="openModal('contato')">Contato</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <span class="badge">Portal Oficial PontoApp • Apps Leves e Gratuitos</span>
+      <h1>Aplicativos práticos e rápidos feitos para facilitar o seu dia</h1>
+      <p>
+        Baixe aplicativos Android leves, sem complicação e testados para funcionar bem em qualquer aparelho — ou use nossas ferramentas diretamente pelo navegador.
+      </p>
+      <div class="hero-actions">
+        <a href="#aplicativos" class="btn btn-primary">Ver Aplicativos</a>
+        <a href="#testar-web" class="btn btn-secondary">Testar Calculadora Online</a>
+      </div>
+    </section>
+
+    <!-- Espaço de Anúncio Superior (Discreto e seguro) -->
+    <div class="ad-container" aria-label="Espaço publicitário">
+      <span class="ad-label">Publicidade</span>
+      <div id="ad-slot-top">
+        <!-- Cole aqui o código do bloco de anúncio quando aprovado -->
+        Espaço reservado para anúncio responsivo (728x90 / Mobile Banner)
+      </div>
+    </div>
+
+    <!-- Aplicativo em Destaque -->
+    <section id="aplicativos">
+      <h2 class="section-title">Aplicativos Disponíveis</h2>
+      <p class="section-sub">Projetos oficiais publicados pelo PontoApp.</p>
+
+      <div class="featured-app">
+        <div>
+          <div class="app-header">
+            <div class="app-logo">=</div>
+            <div>
+              <h3 style="font-size: 1.4rem;">CalcFácil</h3>
+              <span style="color: var(--text-muted); font-size: 0.9rem;">Calculadora Inteligente, Descontos e Divisão de Conta</span>
+            </div>
+          </div>
+
+          <p style="color: var(--text-muted); font-size: 0.96rem;">
+            O <strong>CalcFácil</strong> reúne cálculos rápidos do dia a dia em uma interface limpa e leve: faça contas tradicionais, calcule porcentagens e descontos na hora de comprar e divida o valor entre amigos sem erro.
+          </p>
+
+          <div class="app-meta">
+            <span class="tag">Versão 1.0</span>
+            <span class="tag">Android 7.0+</span>
+            <span class="tag">100% Gratuito</span>
+            <span class="tag">Funciona Offline</span>
+          </div>
+
+          <ul class="feature-list">
+            <li>Cálculos padrão rápidos e sem travamentos</li>
+            <li>Cálculo prático de porcentagem e desconto</li>
+            <li>Divisão rápida de conta por pessoa</li>
+            <li>Funciona sem precisar de internet ou cadastro</li>
+          </ul>
+        </div>
+
+        <div class="download-box">
+          <p style="font-weight: 700; margin-bottom: 6px;">Download Direto (APK)</p>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">
+            Arquivo oficial verificado pelo PontoApp.
+          </p>
+
+          <!-- TROQUE O LINK "#" ABAIXO PELO LINK REAL DO SEU APK (EX: GITHUB RELEASES) -->
+          <a id="btn-download-calcfacil" href="#LINK_DO_SEU_APK_AQUI" class="btn btn-primary" onclick="handleDownloadClick(event)">
+            Baixar CalcFácil (.apk)
+          </a>
+
+          <p class="download-note">
+            Precisa de ajuda para instalar? Veja o <a href="#como-instalar" style="color: #93c5fd; text-decoration: underline;">guia rápido abaixo</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Calculadora Web Interativa (Conteúdo útil imediato na página) -->
+    <section id="testar-web">
+      <h2 class="section-title">Calculadora Web Rápida</h2>
+      <p class="section-sub">Experimente os recursos básicos do CalcFácil direto no seu navegador antes mesmo de baixar.</p>
+
+      <div class="calc-wrapper">
+        <!-- Calculadora Padrão -->
+        <div class="calc-card">
+          <div class="calc-display">
+            <div class="calc-expr" id="calc-expr"></div>
+            <div class="calc-val" id="calc-val">0</div>
+          </div>
+          <div class="calc-grid">
+            <button class="calc-btn clear" onclick="clearCalc()">C</button>
+            <button class="calc-btn op" onclick="backspaceCalc()">⌫</button>
+            <button class="calc-btn op" onclick="appendCalc('%')">%</button>
+            <button class="calc-btn op" onclick="appendCalc('/')">÷</button>
+
+            <button class="calc-btn" onclick="appendCalc('7')">7</button>
+            <button class="calc-btn" onclick="appendCalc('8')">8</button>
+            <button class="calc-btn" onclick="appendCalc('9')">9</button>
+            <button class="calc-btn op" onclick="appendCalc('*')">×</button>
+
+            <button class="calc-btn" onclick="appendCalc('4')">4</button>
+            <button class="calc-btn" onclick="appendCalc('5')">5</button>
+            <button class="calc-btn" onclick="appendCalc('6')">6</button>
+            <button class="calc-btn op" onclick="appendCalc('-')">−</button>
+
+            <button class="calc-btn" onclick="appendCalc('1')">1</button>
+            <button class="calc-btn" onclick="appendCalc('2')">2</button>
+            <button class="calc-btn" onclick="appendCalc('3')">3</button>
+            <button class="calc-btn op" onclick="appendCalc('+')">+</button>
+
+            <button class="calc-btn" style="grid-column: span 2;" onclick="appendCalc('0')">0</button>
+            <button class="calc-btn" onclick="appendCalc('.')">,</button>
+            <button class="calc-btn eq" onclick="calculateResult()">=</button>
+          </div>
+        </div>
+
+        <!-- Ferramentas Extras: Desconto e Divisão -->
+        <div class="quick-tools">
+          <div class="tool-box">
+            <h3>Calculadora de Desconto</h3>
+            <div class="input-row">
+              <input type="number" id="desc-valor" placeholder="Valor (R$)" oninput="calcDesconto()" />
+              <input type="number" id="desc-perc" placeholder="Desconto (%)" oninput="calcDesconto()" />
+            </div>
+            <div class="tool-result" id="desc-res">Informe o valor e a porcentagem de desconto.</div>
+          </div>
+
+          <div class="tool-box">
+            <h3>Dividir Conta entre Pessoas</h3>
+            <div class="input-row">
+              <input type="number" id="div-total" placeholder="Total (R$)" oninput="calcDivisao()" />
+              <input type="number" id="div-pessoas" placeholder="Nº de pessoas" min="1" oninput="calcDivisao()" />
+            </div>
+            <div class="tool-result" id="div-res">Informe o valor total e a quantidade de pessoas.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Espaço de Anúncio Intermediário -->
+    <div class="ad-container" aria-label="Espaço publicitário">
+      <span class="ad-label">Publicidade</span>
+      <div id="ad-slot-middle">
+        <!-- Cole aqui o código do segundo bloco de anúncio quando aprovado -->
+        Espaço reservado para anúncio in-article / responsivo
+      </div>
+    </div>
+
+    <!-- Guia de Instalação -->
+    <section id="como-instalar">
+      <h2 class="section-title">Como instalar o APK no Android</h2>
+      <p class="section-sub">Como nossos apps são distribuídos diretamente por aqui, siga estes 3 passos simples:</p>
+
+      <div class="grid-3">
+        <div class="info-card">
+          <span class="step-num">1</span>
+          <h3>Baixe o arquivo APK</h3>
+          <p>Toque no botão <strong>Baixar CalcFácil (.apk)</strong> acima e aguarde o download concluir no seu celular.</p>
+        </div>
+        <div class="info-card">
+          <span class="step-num">2</span>
+          <h3>Permita a instalação</h3>
+          <p>Abra o arquivo baixado. Se o Android pedir, toque em <strong>Configurações</strong> e ative <em>"Permitir desta fonte"</em>.</p>
+        </div>
+        <div class="info-card">
+          <span class="step-num">3</span>
+          <h3>Conclua e abra</h3>
+          <p>Toque em <strong>Instalar</strong>. Em poucos segundos o ícone do CalcFácil aparecerá na sua tela inicial.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Próximos Projetos -->
+    <section>
+      <h2 class="section-title">Em Desenvolvimento</h2>
+      <p class="section-sub">Novos aplicativos que chegarão em breve ao catálogo do PontoApp.</p>
+
+      <div class="grid-3">
+        <div class="info-card">
+          <span class="tag" style="margin-bottom: 10px; display: inline-block;">Em breve</span>
+          <h3>Organizador de Tarefas</h3>
+          <p>Lista simples de metas e compras do dia sem distrações e com funcionamento 100% offline.</p>
+        </div>
+        <div class="info-card">
+          <span class="tag" style="margin-bottom: 10px; display: inline-block;">Em breve</span>
+          <h3>Conversor Rápido</h3>
+          <p>Conversão instantânea de medidas, moedas e unidades úteis no trabalho e nos estudos.</p>
+        </div>
+        <div class="info-card">
+          <span class="tag" style="margin-bottom: 10px; display: inline-block;">Sugestões</span>
+          <h3>Tem uma ideia de app?</h3>
+          <p>Envie sua sugestão para <strong>pontoapp.contato@gmail.com</strong> e ajude a escolher o próximo projeto.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>PontoApp</strong> © <span id="year"></span> — Desenvolvido por Gustavo Gomes.
+      </div>
+      <div class="footer-links">
+        <button type="button" onclick="openModal('sobre')">Sobre</button>
+        <button type="button" onclick="openModal('privacidade')">Política de Privacidade</button>
+        <button type="button" onclick="openModal('termos')">Termos de Uso</button>
+        <button type="button" onclick="openModal('contato')">Contato</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Único para Páginas Institucionais -->
+  <div class="modal-backdrop" id="modal-backdrop" onclick="closeModalOnBackdrop(event)">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h3 id="modal-title">Título</h3>
+        <button type="button" class="modal-close" onclick="closeModal()" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    // Ano automático no rodapé
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Aviso caso o link do APK ainda não tenha sido substituído
+    function handleDownloadClick(e) {
+      const href = e.currentTarget.getAttribute("href");
+      if (!href || href === "#LINK_DO_SEU_APK_AQUI") {
+        e.preventDefault();
+        alert("O link direto do arquivo APK do CalcFácil está sendo atualizado. Tente novamente em instantes ou entre em contato pelo e-mail pontoapp.contato@gmail.com.");
+      }
+    }
+
+    // Lógica da Calculadora Web
+    let currentInput = "";
+    const valEl = document.getElementById("calc-val");
+    const exprEl = document.getElementById("calc-expr");
+
+    function formatDisplay(num) {
+      if (!isFinite(num) || isNaN(num)) return "Erro";
+      return Number(num.toFixed(8)).toString().replace(".", ",");
+    }
+
+    function appendCalc(char) {
+      const operators = ["+", "-", "*", "/", "%"];
+      const lastChar = currentInput.slice(-1);
+
+      if (operators.includes(char)) {
+        if (currentInput === "" && char !== "-") return;
+        if (operators.includes(lastChar)) {
+          currentInput = currentInput.slice(0, -1) + char;
+        } else {
+          currentInput += char;
+        }
+      } else if (char === ".") {
+        const parts = currentInput.split(/[\+\-\*\/\%]/);
+        if (parts[parts.length - 1].includes(".")) return;
+        currentInput += currentInput === "" || operators.includes(lastChar) ? "0." : ".";
+      } else {
+        currentInput += char;
+      }
+
+      valEl.textContent = currentInput.replace(/\./g, ",") || "0";
+    }
+
+    function clearCalc() {
+      currentInput = "";
+      exprEl.textContent = "";
+      valEl.textContent = "0";
+    }
+
+    function backspaceCalc() {
+      currentInput = currentInput.slice(0, -1);
+      valEl.textContent = currentInput.replace(/\./g, ",") || "0";
+    }
+
+    function calculateResult() {
+      if (!currentInput) return;
+      try {
+        // Suporte simples a porcentagem (ex: 200*10% -> 200*(10/100))
+        const sanitized = currentInput
+          .replace(/(\d+(?:\.\d+)?)%/g, "($1/100)")
+          .replace(/[^0-9+\-*/().]/g, "");
+
+        if (!sanitized) return;
+        const result = Function('"use strict"; return (' + sanitized + ')')();
+        exprEl.textContent = currentInput.replace(/\./g, ",") + " =";
+        const formatted = formatDisplay(result);
+        valEl.textContent = formatted;
+        currentInput = formatted === "Erro" ? "" : result.toString();
+      } catch {
+        valEl.textContent = "Erro";
+        currentInput = "";
+      }
+    }
+
+    // Calculadora de Desconto
+    function calcDesconto() {
+      const valor = parseFloat(document.getElementById("desc-valor").value);
+      const perc = parseFloat(document.getElementById("desc-perc").value);
+      const out = document.getElementById("desc-res");
+
+      if (isNaN(valor) || isNaN(perc) || valor < 0 || perc < 0) {
+        out.textContent = "Informe o valor e a porcentagem de desconto.";
+        return;
+      }
+      const economia = valor * (perc / 100);
+      const final = valor - economia;
+      out.textContent = `Final: R$ ${final.toFixed(2).replace(".", ",")} (Economia de R$ ${economia.toFixed(2).replace(".", ",")})`;
+    }
+
+    // Divisão de Conta
+    function calcDivisao() {
+      const total = parseFloat(document.getElementById("div-total").value);
+      const pessoas = parseInt(document.getElementById("div-pessoas").value, 10);
+      const out = document.getElementById("div-res");
+
+      if (isNaN(total) || isNaN(pessoas) || total < 0 || pessoas < 1) {
+        out.textContent = "Informe o valor total e a quantidade de pessoas.";
+        return;
+      }
+      const porPessoa = total / pessoas;
+      out.textContent = `Cada pessoa paga: R$ ${porPessoa.toFixed(2).replace(".", ",")}`;
+    }
+
+    // Conteúdo das Páginas Institucionais
+    const modalContent = {
+      sobre: {
+        title: "Sobre o PontoApp",
+        html: `
+          <p>O <strong>PontoApp</strong> é um portal independente criado por <strong>Gustavo Gomes</strong> com o objetivo de desenvolver e disponibilizar aplicativos móveis leves, úteis e acessíveis para dispositivos Android, além de ferramentas gratuitas na web.</p>
+          <h4>Nossa Missão</h4>
+          <p>Entregar utilitários diretos ao ponto — como o <strong>CalcFácil</strong> — sem interfaces poluídas, sem exigir cadastros desnecessários e com bom desempenho mesmo em aparelhos mais simples.</p>
+          <h4>Contato Oficial</h4>
+          <p>Dúvidas, sugestões de novos aplicativos ou suporte técnico: <strong>pontoapp.contato@gmail.com</strong></p>
+        `
+      },
+      privacidade: {
+        title: "Política de Privacidade",
+        html: `
+          <p>Última atualização: Dezembro de 2026.</p>
+          <p>A sua privacidade é importante para o <strong>PontoApp</strong>. Esta política explica como as informações são tratadas ao acessar nosso site e utilizar nossos aplicativos.</p>
+          <h4>1. Dados nos Aplicativos e Ferramentas Web</h4>
+          <p>Os cálculos realizados na calculadora web deste site e no aplicativo <strong>CalcFácil</strong> são processados localmente no seu navegador ou aparelho. Não coletamos, vendemos ou armazenamos dados pessoais sensíveis dos usuários em servidores externos.</p>
+          <h4>2. Cookies e Publicidade</h4>
+          <p>Este site pode exibir anúncios fornecidos por redes parceiras, como o Google AdSense. Fornecedores terceiros, incluindo o Google, utilizam cookies para veicular anúncios com base em visitas anteriores do usuário a este ou a outros websites.</p>
+          <p>Você pode desativar a publicidade personalizada acessando as <a href="https://adssettings.google.com" target="_blank" rel="noopener" style="color:#93c5fd;text-decoration:underline;">Configurações de Anúncios do Google</a>.</p>
+          <h4>3. Contato</h4>
+          <p>Para qualquer dúvida relacionada à privacidade, entre em contato pelo e-mail: <strong>pontoapp.contato@gmail.com</strong>.</p>
+        `
+      },
+      termos: {
+        title: "Termos de Uso",
+        html: `
+          <p>Ao acessar o site <strong>PontoApp</strong> ou baixar nossos aplicativos, você concorda com os termos abaixo:</p>
+          <h4>1. Uso dos Aplicativos</h4>
+          <p>Os aplicativos disponibilizados são gratuitos para uso pessoal. Os resultados de cálculos e ferramentas servem como apoio prático para o dia a dia.</p>
+          <h4>2. Downloads Oficiais</h4>
+          <p>Recomendamos baixar os arquivos APK exclusivamente pelos links oficiais publicados nesta página para garantir a integridade do aplicativo.</p>
+          <h4>3. Atualizações</h4>
+          <p>Podemos atualizar os aplicativos, ferramentas e esta página a qualquer momento para melhorar recursos e segurança.</p>
+        `
+      },
+      contato: {
+        title: "Contato e Suporte",
+        html: `
+          <p>Precisa de ajuda para instalar o <strong>CalcFácil</strong>, encontrou algum erro ou quer sugerir um novo aplicativo para o <strong>PontoApp</strong>?</p>
+          <h4>E-mail Oficial</h4>
+          <p><strong>pontoapp.contato@gmail.com</strong></p>
+          <p>Respondemos mensagens de suporte, feedback de usuários e propostas de parceria diretamente por este endereço.</p>
+        `
+      }
+    };
+
+    function openModal(key) {
+      const data = modalContent[key];
+      if (!data) return;
+      document.getElementById("modal-title").textContent = data.title;
+      document.getElementById("modal-body").innerHTML = data.html;
+      document.getElementById("modal-backdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modal-backdrop").classList.remove("open");
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === "modal-backdrop") {
+        closeModal();
+      }
+    }
+  </script>
+</body>
+</html>
