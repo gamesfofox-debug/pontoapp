@@ -643,8 +643,7 @@
             Arquivo oficial verificado pelo PontoApp.
           </p>
 
-          <!-- TROQUE O LINK "#" ABAIXO PELO LINK REAL DO SEU APK (EX: GITHUB RELEASES) -->
-          <a id="btn-download-calcfacil" href="#LINK_DO_SEU_APK_AQUI" class="btn btn-primary" onclick="handleDownloadClick(event)">
+          <a id="btn-download-calcfacil" href="https://github.com/gamesfofox-debug/pontoapp/releases/download/V1.0/CalcFacil.apk" class="btn btn-primary" onclick="handleDownloadClick(event)">
             Baixar CalcFácil (.apk)
           </a>
 
@@ -860,7 +859,6 @@
     function calculateResult() {
       if (!currentInput) return;
       try {
-        // Suporte simples a porcentagem (ex: 200*10% -> 200*(10/100))
         const sanitized = currentInput
           .replace(/(\d+(?:\.\d+)?)%/g, "($1/100)")
           .replace(/[^0-9+\-*/().]/g, "");
